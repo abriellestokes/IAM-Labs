@@ -148,10 +148,20 @@ issues I hit and how I fixed them.
 ## Screenshots
 
 <!-- Add your own screenshots here. Blur org URLs, IDs, and any secrets. -->
-- Parameter Store script output
-- Payments agent: Runtime, Active
-- Supervisor agent: Runtime, Active
-- Lab 4 sign-in error (redirect URI)
+<img width="1592" height="169" alt="JupyterLab" src="https://github.com/user-attachments/assets/0ed61407-2502-4c1c-9fef-fff9b5075b68" />
+<img width="686" height="260" alt="JupyterLab_terminal" src="https://github.com/user-attachments/assets/ae33ef4d-b21d-4fd5-a921-3cc01c8520b3" />
+<img width="655" height="288" alt="Jupyter script error" src="https://github.com/user-attachments/assets/b9a988a1-8ca3-4ddb-a889-f2f898d55e21" />
+<img width="492" height="414" alt="Okta Token creation" src="https://github.com/user-attachments/assets/9ff1fb98-1980-4cf2-b40a-b3655780fcc7" />
+<img width="696" height="460" alt="JupyterLab script success" src="https://github.com/user-attachments/assets/4fee97aa-9645-4663-9bea-6e12953a90ca" />
+<img width="813" height="539" alt="JupyterLab script success2" src="https://github.com/user-attachments/assets/0338f2aa-3c5a-4b47-9ffd-b22862b30306" />
+<img width="1579" height="348" alt="Inbound Auth" src="https://github.com/user-attachments/assets/45c7fe65-611b-45e4-a641-82546b9fbef1" />
+<img width="696" height="384" alt="Okta Login" src="https://github.com/user-attachments/assets/b37c2433-3156-4811-bf53-8d15003e0644" />
+<img width="1030" height="553" alt="AWS CloudFormation Outputs" src="https://github.com/user-attachments/assets/86c534cb-118f-4758-97d5-1e5f915aa42d" />
+<img width="591" height="256" alt="Payments_gateway" src="https://github.com/user-attachments/assets/4540f873-c158-4d75-ae8c-817dd2a8e979" />
+<img width="1594" height="633" alt="Anycompany_bank_supervisor" src="https://github.com/user-attachments/assets/b467db9f-2723-49f2-8999-bfe903c0ed2e" />
+<img width="1610" height="651" alt="Anycompany_bank_payments" src="https://github.com/user-attachments/assets/67dc16b4-ca36-46b3-ab13-9a87c2d85843" />
+<img width="514" height="475" alt="Anycompany Bank lab" src="https://github.com/user-attachments/assets/adb560c8-3942-43a8-b1f5-6e407acf0791" />
+<img width="436" height="691" alt="Anycompany_bank_login_error" src="https://github.com/user-attachments/assets/057889fa-f827-4c9c-84d5-209c7de196bf" />
 
 ---
 
