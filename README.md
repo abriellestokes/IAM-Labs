@@ -21,6 +21,8 @@ Every lab is documented the way a professional would document real work — with
 
 # Labs Index
 
+- [Securing AI Agents with Okta and AWS (workshop)](okta-aws-ai-agents/README.md)
+
 *Labs will be added here as they are completed and documented.*
 
 # Connect
