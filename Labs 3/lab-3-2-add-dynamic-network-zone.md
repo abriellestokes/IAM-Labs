@@ -2,7 +2,7 @@
 
 **Path:** Implement Security Policies  
 **Platform:** Okta Admin Console   
-**Lab completed:** June 2026 (write-up revised December 2026)  
+**Lab completed:** mid-2026 (write-up revised December 2026)  
 **Status:** ✅ Completed
 
 ---
