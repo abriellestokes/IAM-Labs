@@ -1,295 +1,155 @@
 # Lab 1.3 — Manage User Account Statuses
 
 **Path:** Define Your Users in Okta  
-**Platform:** Okta  
+**Platform:** Okta Admin Console    
+**Lab completed:** mid-2026 (write-up revised December 2026)  
 **Status:** ✅ Completed
 
 ---
 
 ## Objective
 
-View and manage user account statuses across four real-world scenarios:
-password reset, password expiration, account lockout, and user
-suspension and deactivation.
+View and manage user account statuses.
 
 ---
 
-## Business scenario
+## Scenarios
 
-This lab follows the continued lifecycle of Nina Shah, the IT Administrator
-provisioned in Lab 1.2. Four distinct operational scenarios are simulated,
-each representing a common helpdesk and IAM administration situation:
-
-- **Scenario A:** Nina forgot her password and needs it reset
-- **Scenario B:** Nina's password was suspected to be compromised — it
-  needs to be expired and a temporary password issued
-- **Scenario C:** Nina entered the wrong password too many times and her
-  account is locked out
-- **Scenario D:** Nina left the company — her account must be suspended
-  immediately, then deactivated after 30 days
-
-Together, these four scenarios cover the majority of account status
-management tasks an IAM administrator handles in day-to-day operations.
+This lab used Nina Shah's account from Lab 1.2 and walked through four
+situations: a forgotten password, a possibly exposed password, a lockout, and
+someone leaving the company.
 
 ---
 
-## What I configured
+## What I did
 
-### Scenario A — Reset the password for a user
+### 1. Reset the password
 
-**Situation:** Nina Shah forgot her password.
+**Scenario:** Nina forgot her password.
 
-From the Okta Admin Console, I navigated to Nina Shah's user account and
-selected **Reset or Remove password**. I chose the option to **send a reset
-password email**, which:
+1. Opened Nina's account and selected **Reset or Remove password**.
+2. Chose the option to **send a reset password email**.
+3. Confirmed she'd be signed out of all devices and browsers, then reset it.
+4. Refreshed and saw her status was **Password reset**.
+5. Used the link in the email as Nina to set a new password, confirmed I was
+   signed in, signed out, and closed the tab.
+6. Back in the admin account, her status was **Active**.
 
-- Sends a password reset link directly to Nina's primary email address
-- Signs Nina out of all active devices and browsers immediately
-- Transitions her account status to **Password reset**
+### 2. Expire the password
 
-I verified the status change, then simulated the user experience by accessing
-the reset email, clicking the reset link, and setting a new password. After
-completing the reset, I confirmed from the admin console that Nina's status
-returned to **Active**.
+**Scenario:** I suspected Nina's password was exposed, so I needed to expire
+it and give her a temporary one.
 
-**Why this method over setting a temporary password:**  
-Sending a reset email keeps the password known only to the user. The
-administrator never sees or handles the new password, which is both a
-security best practice and often a compliance requirement. The admin's role
-is to initiate the reset — not to know the credential.
+1. Opened **Reset or Remove password** again and chose **create a temporary
+   password**.
+2. Confirmed she'd be signed out of all devices and browsers, reset it, and
+   copied the temporary password.
+3. Her status showed **Password expired**.
+4. In an incognito window, I opened the Okta training org URL (without
+   `-admin`), signed in as Nina, and entered the temporary password.
+5. Set a new password and confirmed I was signed in.
+6. Back in the admin account, her status was **Active**.
 
----
+### 3. Handle a lockout
 
-### Scenario B — Expire the password for a user
+**Scenario:** Nina entered the wrong password too many times.
 
-**Situation:** Nina's password was suspected to be exposed.
+1. Signed out of Nina's account.
+2. Tried to sign in with a wrong password 11 times. The guide notes the
+   default password policy locks the user out after 10 unsuccessful
+   attempts.
+3. In the admin account, her status was **User is locked out**.
+4. Unlocked her account from her profile.
+5. Her status went back to **Active**.
 
-This scenario required a different approach from Scenario A. Rather than
-sending a reset email, I selected the option to **create a temporary
-password**. This:
+### 4. Suspend and deactivate
 
-- Immediately expires Nina's current password
-- Generates a temporary credential that I, as the admin, provide to the user
-  directly (via a secure channel)
-- Forces the user to set a new permanent password on their next login
-- Transitions the account status to **Password expired**
+**Scenario:** Nina left the company. Company policy says to suspend the user
+right away so she can't sign in to Okta or her apps, then deactivate her
+after 30 days.
 
-I copied the temporary password, closed the dialog, and verified the
-**Password expired** status. I then simulated Nina's login using the
-temporary password, which required her to immediately set a new password
-before accessing Okta. After the new password was set, her status returned
-to **Active**.
+1. From her account I selected **More Actions > Suspend**.
+2. Her status showed **Suspended**.
+3. Tried to sign in as Nina and couldn't.
+4. Assuming 30 days had passed, I selected **More Actions > Deactivate**.
+5. Her status was **Deactivated**.
 
-**Key distinction from Scenario A:**  
-Password expiration with a temporary credential is used when the admin
-needs immediate, controlled revocation — particularly when a credential is
-suspected to be compromised. The email-based reset in Scenario A is
-self-service; the temporary password in Scenario B is admin-controlled and
-appropriate for security incidents.
-
----
-
-### Scenario C — Handle an account lockout
-
-**Situation:** Nina entered the wrong password too many times.
-
-To simulate this scenario, I signed in as Nina Shah and intentionally entered
-an incorrect password 11 times. The default Okta password policy locks an
-account after **10 unsuccessful attempts**. On the 11th attempt, the account
-transitioned to **User is locked out** status.
-
-From the admin console, I confirmed the locked status, then unlocked the
-account using the unlock action on Nina's profile. After unlocking, her
-status returned to **Active** — no password change was required.
-
-**Operational note:**  
-Account lockouts are one of the highest-volume helpdesk requests in any
-organization. Understanding the difference between a lockout (temporary,
-reversible by admin unlock) and a suspension (deliberate, requires an admin
-action to reverse) is essential. Many users and even junior IT staff confuse
-these two states, which can lead to incorrect remediation steps.
-
-The lockout threshold — 10 attempts in this environment — is a configurable
-policy setting. In the security policies labs, password policy configuration
-is explored in depth, including setting custom lockout thresholds.
+The guide notes that a deactivated user can be activated again or
+permanently deleted.
 
 ---
 
-### Scenario D — Suspend and deactivate a user
+## The statuses I saw
 
-**Situation:** Nina Shah left the company.
-
-This scenario follows a two-phase offboarding workflow that reflects real
-enterprise policy:
-
-**Phase 1 — Immediate suspension (day of departure):**
-
-From Nina's user account, I selected **More Actions > Suspend**. This
-immediately prevented Nina from signing into Okta or any of her assigned
-applications. Her status transitioned to **Suspended**.
-
-I verified the suspension was effective by attempting to sign in as Nina —
-the login was rejected. The account still exists in Okta and can be
-reactivated if needed, but access is completely blocked.
-
-**Phase 2 — Deactivation (30 days later):**
-
-After the simulated 30-day retention period, I selected **More Actions >
-Deactivate** from Nina's account. Her status transitioned to
-**Deactivated**.
-
-A deactivated account is no longer accessible but remains in Okta's
-directory. It can be permanently deleted or reactivated if circumstances
-change (for example, if the employee is rehired). Until permanently deleted,
-the account and its history remain available for audit purposes.
+| Status | What caused it |
+|--------|----------------|
+| Password reset | I sent a reset email |
+| Password expired | I created a temporary password |
+| User is locked out | Too many wrong passwords |
+| Suspended | I suspended her account |
+| Deactivated | I deactivated her account |
+| Active | After she reset, signed in, or I unlocked her |
 
 ---
 
-## The Okta user account status lifecycle
+## Reset vs. expire
 
-This lab introduced six distinct account statuses. Understanding the full
-lifecycle — and the transitions between statuses — is foundational to IAM
-administration:
-
-```
-[Provisioned] ──► [Pending user action] ──► [Active]
-                                                │
-                          ┌─────────────────────┼────────────────────┐
-                          ▼                     ▼                    ▼
-                   [Password reset]     [Password expired]   [User is locked out]
-                          │                     │                    │
-                          └─────────────────────┴────────────────────┘
-                                                │
-                                                ▼
-                                          [Active] ──► [Suspended] ──► [Deactivated]
-                                                                              │
-                                                                              ▼
-                                                                    [Permanently deleted]
-```
-
-| Status | Meaning | Admin action to resolve |
-|--------|---------|------------------------|
-| Pending user action | Account created, activation email sent, user has not activated | Resend activation email |
-| Active | Account fully operational | N/A |
-| Password reset | Admin initiated email-based password reset | User completes reset via email |
-| Password expired | Admin issued temporary password | User logs in with temp password and sets new one |
-| User is locked out | Too many failed login attempts | Admin unlocks the account |
-| Suspended | Deliberate access revocation, account preserved | Admin unsuspends |
-| Deactivated | Account disabled, retained for audit | Admin reactivates or permanently deletes |
+Both fix a password problem, but they work differently. With the reset, I
+sent an email and Nina picked her own new password. With the expiration, I
+created a temporary password myself and she had to use it to sign in and
+then pick a new one. The guide uses the second one for the situation where a
+password may have been exposed.
 
 ---
 
 ## Why this matters
 
-**Account status management is the most frequent IAM task in production.**
-Provisioning a user happens once. Managing their account status — resets,
-lockouts, offboarding — happens continuously throughout their tenure. An IAM
-administrator who cannot quickly and correctly navigate these status
-transitions will create friction for users and risk for the organization.
+**This is everyday admin work.** Password resets and lockouts are the kind
+of requests I'd expect to get all the time.
 
-**The suspension-before-deactivation pattern is a compliance and security
-standard.** Immediately deactivating a departing employee's account without
-a suspension phase can cause problems: active sessions may not terminate
-immediately, and some integrations do not process deactivation events as
-quickly as suspension. The two-phase approach — suspend first, deactivate
-after a retention window — is the established best practice in enterprise
-IAM and is required by many regulatory frameworks.
+**Offboarding happens in two steps.** I suspended Nina right away to cut off
+access, then deactivated her after the retention window.
 
-**Offboarding is a security-critical event.** According to industry research,
-a significant portion of data breaches involve former employees with
-lingering access. The speed and completeness of the offboarding workflow
-directly affects an organization's security posture. Suspension must happen
-on the day of departure, not days later.
-
-**Temporary passwords are a security incident response tool.** When a
-credential is suspected to be compromised, the admin needs to revoke access
-immediately and issue a controlled temporary credential. The email-based
-reset is not appropriate in this scenario because the attacker may have
-access to the user's email. The temporary password flow bypasses email and
-puts control directly in the administrator's hands.
-
-**System log verification is not optional.** Every status change in this lab
-was verifiable in the system log. In a regulated environment, the audit trail
-of who performed which action on which account and when is as important as
-the action itself. Administrators should develop the habit of verifying log
-entries after status changes, especially for offboarding events.
+**Statuses tell me where someone is.** Knowing what each status means makes
+it easier to figure out what to do next when someone says they can't sign in.
 
 ---
 
-## Key concepts applied
+## Key concepts
 
-| Concept | Application in this lab |
-|---------|------------------------|
-| Password reset (email-based) | Initiated self-service reset workflow via activation email |
-| Password expiration (admin-controlled) | Issued temporary credential for suspected compromise scenario |
-| Account lockout | Observed automatic lockout after 10 failed attempts; performed admin unlock |
-| User suspension | Immediately revoked access on simulated departure day |
-| User deactivation | Completed two-phase offboarding after simulated 30-day retention |
-| Status lifecycle fluency | Navigated and verified six distinct account statuses |
-| Audit log verification | Confirmed status transitions in Reports > System Log |
-| Least privilege (offboarding) | Applied suspension before deactivation to preserve auditability |
+| Concept | How it showed up in this lab |
+|---------|-----------------------------|
+| Password reset | Sent a reset email |
+| Password expiration | Issued a temporary password |
+| Account lockout | Triggered with 11 wrong attempts and unlocked as admin |
+| Suspend and deactivate | Two-step offboarding |
 
 ---
 
-## Lessons learned
+## What I took away
 
-This was the most operationally dense lab in Path 1. Four distinct scenarios
-in a single lab meant moving quickly between admin and user contexts — which
-is exactly what production IAM work feels like. Juggling the admin console
-and simulated user sessions side by side gave me a clearer picture of how
-these workflows look from both sides of the identity relationship.
-
-The scenario that generated the most insight was Scenario B — password
-expiration. I had previously understood "reset" and "expire" as roughly
-equivalent. This lab made the distinction concrete: a reset returns control
-to the user via email; an expiration returns control to the admin via a
-temporary credential. Choosing the wrong method in a real incident could
-leave a compromised account accessible if an attacker also controls the
-user's email.
-
-The two-phase offboarding in Scenario D also reframed how I think about
-deactivation. I had assumed deactivation was the first and only step when
-someone leaves. Understanding that suspension is the immediate control —
-because it blocks access faster and more reliably than deactivation alone
-in some integration scenarios — changes how I would approach an offboarding
-request in production.
-
-Finally, watching the status lifecycle play out across all four scenarios in
-sequence reinforced that account status is not just an administrative label.
-Each status is a security posture. Active means the identity is trusted.
-Suspended means trust is revoked but the record is preserved. Deactivated
-means the lifecycle has ended. Treating these as meaningful security states,
-not just UI indicators, is the right mental model for IAM administration.
+The reset versus expire difference was the part I hadn't thought about
+before. I also noticed the lockout limit here is 10 attempts by default,
+and in Lab 3.9 I got to change that setting myself.
 
 ---
 
 ## Screenshots
 
-> 📁 Screenshots for this lab are available in the
+> 📁 Screenshots for this lab are in the
 > [Lab Screenshots folder](https://drive.google.com/your-folder-link-here)
 >
-> Includes: Password reset status confirmation, password expired status,
-> locked out status, admin unlock action, suspended status with failed
-> login verification, deactivated status, and system log entries for each
-> scenario.
+> Includes: the status after each action (Password reset, Password expired,
+> locked out, Suspended, Deactivated) and the unlock action.
 
-*Replace the link above with your actual Google Drive or GitHub-hosted
-screenshot folder link.*
+*Replace the link above with your actual screenshot folder link.*
 
 ---
 
 ## Related labs
 
-- **Lab 1.2** — Create users in Okta *(provisioned the Nina Shah account
-  used across all four scenarios in this lab)*
-- **Lab 1.4** — Test attribute mappings *(continues working with the same
-  user profile in the Okta Workflows context)*
-- **Lab 3.7** — Add a rule to the default global session policy *(session
-  lifetime and idle timeout settings directly affect how quickly lockouts
-  and suspensions terminate active sessions)*
-- **Lab 3.9** — Set up a password policy *(the 10-attempt lockout threshold
-  encountered in Scenario C is a configurable password policy setting
-  explored in depth in that lab)*
+- **Lab 1.2** — Create users in Okta
+- **Lab 3.9** — Set up a password policy
 
 ---
 
