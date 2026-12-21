@@ -1,10 +1,7 @@
 # Lab 3.5 — Add an Enrollment Policy for Okta Verify
 
 **Path:** Implement Security Policies  
-**Platform:** Okta Admin Console  
-**Lab Guide Version:** Okta 2025.10  
-**Skill level:** Intermediate  
-**Estimated completion time:** 30–40 minutes  
+**Platform:** Okta Admin Console    
 **Status:** ✅ Completed
 
 ---
