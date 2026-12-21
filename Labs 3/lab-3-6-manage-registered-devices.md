@@ -2,7 +2,6 @@
 
 **Path:** Implement Security Policies  
 **Platform:** Okta Admin Console  
-**Lab Guide Version:** Okta 2025.10  
 **Status:** ✅ Completed
 
 ---
