@@ -1,8 +1,7 @@
 # Lab 3.8 — Add Rules Based on Network Zones to the Okta Dashboard Authentication Policy
 
 **Path:** Implement Security Policies  
-**Platform:** Okta Admin Console  
-**Lab Guide Version:** Okta 2025.10  
+**Platform:** Okta Admin Console    
 **Status:** ✅ Completed
 
 ---
